@@ -17,4 +17,5 @@ export const env = {
   jwtSecret: required('JWT_SECRET', 'replace-this-secret-in-production'),
   port: Number(process.env.PORT ?? DEFAULT_PORT),
   nodeEnv: process.env.NODE_ENV ?? 'development',
+  geminiApiKey: process.env.GEMINI_API_KEY ?? '',
 }

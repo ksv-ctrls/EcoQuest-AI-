@@ -10,6 +10,7 @@ import {
   Award,
   Bot,
   Activity,
+  Brain,
 } from 'lucide-react'
 
 export interface NavItem {
@@ -61,6 +62,30 @@ export const mainNavItems: NavItem[] = [
     label: 'AI Tutor',
     path: '/ai-tutor',
     icon: Bot,
+    enabled: true,
+  },
+  {
+    label: 'AI Quiz',
+    path: '/ai-quiz',
+    icon: Sparkles,
+    enabled: true,
+  },
+  {
+    label: 'AI Recommendations',
+    path: '/ai-recommendations',
+    icon: Compass,
+    enabled: true,
+  },
+  {
+    label: 'AI Challenges',
+    path: '/ai-challenge',
+    icon: Target,
+    enabled: true,
+  },
+  {
+    label: 'AI Insights',
+    path: '/ai-insights',
+    icon: Brain,
     enabled: true,
   },
   {
@@ -128,6 +153,22 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/ai-tutor': {
     title: 'AI Eco Mentor',
     subtitle: 'Your EcoQuest learning companion',
+  },
+  '/ai-quiz': {
+    title: 'AI Quiz Generator',
+    subtitle: 'Generate customized sustainability quizzes',
+  },
+  '/ai-recommendations': {
+    title: 'AI Recommendations',
+    subtitle: 'Personalized next steps from Gemini',
+  },
+  '/ai-challenge': {
+    title: 'AI Challenge Generator',
+    subtitle: 'Embark on dynamic local environment challenges',
+  },
+  '/ai-insights': {
+    title: 'AI Learning Insights',
+    subtitle: 'Personalized skill analysis and adaptive learning paths',
   },
   '/impact': {
     title: 'Impact Analytics',

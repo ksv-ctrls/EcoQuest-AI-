@@ -1,0 +1,26 @@
+user_id,rank,resource_id,resource_type,title,similarity_score
+user_1,1,sdg-10-justice-climb,game,Justice Climb,0.4751
+user_1,2,sdg-16-peace-builder,game,Peace Builder,0.4589
+user_1,3,sdg-3-health-quest,game,Health Quest,0.444
+user_1,4,sdg-4-learning-lab,game,Learning Lab,0.4429
+user_1,5,sdg-1-poverty-puzzle,game,Poverty Pathway,0.4293
+user_2,1,water-week,mission,Water Conservation Week,0.403
+user_2,2,sdg-3-health-quest,game,Health Quest,0.3947
+user_2,3,sdg-4-learning-lab,game,Learning Lab,0.3933
+user_2,4,habitat-guardian,mission,Habitat Guardian Mission,0.3843
+user_2,5,climate-basics-quiz,quiz,Climate Change Basics Quiz,0.3839
+user_3,1,sdg-3-health-quest,game,Health Quest,0.5516
+user_3,2,sdg-10-justice-climb,game,Justice Climb,0.5321
+user_3,3,sdg-5-equality-match,game,Equality Match,0.5297
+user_3,4,sdg-1-poverty-puzzle,game,Poverty Pathway,0.5128
+user_3,5,green-transport-quiz,quiz,Green Transport & Clean Air Quiz,0.3445
+user_4,1,urban-green,mission,Green Your Block,0.524
+user_4,2,green-transport,lesson,Green Transport & Clean Air,0.4159
+user_4,3,sustainable-cities,lesson,Sustainable Cities & Communities,0.4034
+user_4,4,wildlife-doc,mission,Local Wildlife Documentation,0.3793
+user_4,5,green-transport-quiz,quiz,Green Transport & Clean Air Quiz,0.3576
+user_5,1,sdg-14-ocean-keeper,game,Ocean Keeper,0.4031
+user_5,2,sdg-8-growth-journey,game,Growth Journey,0.4005
+user_5,3,sdg-10-justice-climb,game,Justice Climb,0.3937
+user_5,4,sdg-3-health-quest,game,Health Quest,0.3937
+user_5,5,sdg-5-equality-match,game,Equality Match,0.3935

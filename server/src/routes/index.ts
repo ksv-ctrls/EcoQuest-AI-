@@ -2,6 +2,8 @@ import { Router } from 'express'
 import mongoose from 'mongoose'
 import { authRouter } from './auth.routes.js'
 import { progressRouter } from './progress.routes.js'
+import { aiRouter } from './ai.routes.js'
+import { impactRouter } from './impact.routes.js'
 import { authMiddleware } from '../middleware/auth.middleware.js'
 import { getRecommendations } from '../controllers/progress.controller.js'
 
@@ -26,6 +28,10 @@ apiRouter.get('/health', (_req, res) => {
 
 apiRouter.use('/auth', authRouter)
 apiRouter.use('/progress', progressRouter)
+apiRouter.use('/ai', aiRouter)
+apiRouter.use('/impact', impactRouter)
 apiRouter.get('/recommendations', authMiddleware, getRecommendations)
+
+
 
 

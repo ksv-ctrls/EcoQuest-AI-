@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowLeft,
   BookOpen,
@@ -39,6 +39,8 @@ export function MissionDetail({ mission, sdgTitle, sdgColor }: MissionDetailProp
     progress,
   } = useMissionProgress()
   const { trackMissionStart, trackMissionSubmit, trackMissionComplete } = useGamification()
+  const location = useLocation()
+  const isRecommended = location.search.includes('recommended=true')
 
   const state = getState(mission.id)
   const entry = progress[mission.id]
@@ -70,7 +72,7 @@ export function MissionDetail({ mission, sdgTitle, sdgColor }: MissionDetailProp
   const handleApproveAndComplete = () => {
     approveMission(mission.id)
     completeMission(mission.id)
-    trackMissionComplete(mission.id, mission.sdgId)
+    trackMissionComplete(mission.id, mission.sdgId, isRecommended)
   }
 
   if (isPlaceholder) {
@@ -93,6 +95,12 @@ export function MissionDetail({ mission, sdgTitle, sdgColor }: MissionDetailProp
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      {isRecommended && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm">
+          <Sparkles className="h-5 w-5 text-emerald-600 animate-pulse shrink-0" />
+          <span>AI Recommended Mission: Complete to earn +30 XP bonus!</span>
+        </div>
+      )}
       <Link to={`/missions/${mission.sdgId}`}>
         <Button variant="outline" size="sm">
           <ArrowLeft className="size-4" />

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { Link, Navigate, useLocation } from 'react-router-dom'
+import { ArrowLeft, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import {
@@ -20,6 +20,8 @@ interface QuizRunnerProps {
 
 export function QuizRunner({ quiz }: QuizRunnerProps) {
   const catalog = getSdgQuizCatalog(quiz.sdgId)
+  const location = useLocation()
+  const isRecommended = location.search.includes('recommended=true')
   const {
     startSession,
     submitAnswer,
@@ -93,7 +95,7 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
       )
       saveResult(finalResult)
       setResult(finalResult)
-      trackQuizComplete(finalResult)
+      trackQuizComplete(finalResult, isRecommended)
     }
   }
 
@@ -117,6 +119,12 @@ export function QuizRunner({ quiz }: QuizRunnerProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      {isRecommended && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm">
+          <Sparkles className="h-5 w-5 text-emerald-600 animate-pulse shrink-0" />
+          <span>AI Recommended Quiz: Complete to earn +20 XP bonus!</span>
+        </div>
+      )}
       <Link to={`/quizzes/${quiz.sdgId}`}>
         <Button variant="outline" size="sm">
           <ArrowLeft className="size-4" />

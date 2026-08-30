@@ -20,8 +20,13 @@ import { RewardsPage } from '@/pages/RewardsPage'
 import { GamesCatalogPage } from '@/pages/GamesCatalogPage'
 import { GamePlayPage } from '@/games/pages/GamePlayPage'
 import { AiTutorPage } from '@/ai/pages/AiTutorPage'
+import { AIQuizGenerator } from '@/ai/pages/AIQuizGenerator'
+import { AIRecommendations } from '@/ai/pages/AIRecommendations'
+import { AIChallengeGenerator } from '@/ai/pages/AIChallengeGenerator'
+import { AIInsightsPage } from '@/ai/pages/AIInsightsPage'
 import { ImpactDashboardPage } from '@/impact/pages/ImpactDashboardPage'
 import { ImpactReportPage } from '@/impact/pages/ImpactReportPage'
+import { VerifyCertificatePage } from '@/pages/VerifyCertificatePage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { useUserProfile } from '@/context/UserProfileContext'
 import { useAuth } from '@/context/AuthContext'
@@ -70,6 +75,7 @@ export function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/onboarding" element={<RedirectIfProfile><OnboardingPage /></RedirectIfProfile>} />
+        <Route path="/verify-certificate/:id" element={<VerifyCertificatePage />} />
 
         <Route element={<AppShell />}>
           <Route path="/dashboard" element={<RequireAuth><RequireProfile><DashboardPage /></RequireProfile></RequireAuth>} />
@@ -90,6 +96,10 @@ export function AppRoutes() {
           <Route path="/games" element={<RequireAuth><RequireProfile><GamesCatalogPage /></RequireProfile></RequireAuth>} />
           <Route path="/games/:gameId" element={<RequireAuth><RequireProfile><GamePlayPage /></RequireProfile></RequireAuth>} />
           <Route path="/ai-tutor" element={<RequireAuth><RequireProfile><AiTutorPage /></RequireProfile></RequireAuth>} />
+          <Route path="/ai-quiz" element={<RequireAuth><RequireProfile><AIQuizGenerator /></RequireProfile></RequireAuth>} />
+          <Route path="/ai-recommendations" element={<RequireAuth><RequireProfile><AIRecommendations /></RequireProfile></RequireAuth>} />
+          <Route path="/ai-challenge" element={<RequireAuth><RequireProfile><AIChallengeGenerator /></RequireProfile></RequireAuth>} />
+          <Route path="/ai-insights" element={<RequireAuth><RequireProfile><AIInsightsPage /></RequireProfile></RequireAuth>} />
           <Route path="/impact" element={<RequireAuth><RequireProfile><ImpactDashboardPage /></RequireProfile></RequireAuth>} />
           <Route path="/impact/report" element={<RequireAuth><RequireProfile><ImpactReportPage /></RequireProfile></RequireAuth>} />
           <Route path="/tutor" element={<Navigate to="/ai-tutor" replace />} />

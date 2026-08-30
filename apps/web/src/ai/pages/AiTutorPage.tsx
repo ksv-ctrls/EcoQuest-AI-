@@ -43,7 +43,7 @@ export function AiTutorPage() {
               <div className="min-w-0">
                 <h1 className="truncate text-xl font-semibold text-primary-dark">AI Eco Mentor</h1>
                 <p className="truncate text-sm text-sage">
-                  Mock tutor for SDG learning, missions, quizzes, and games
+                  Gemini-powered tutor for SDG learning, missions, quizzes, and games
                 </p>
               </div>
             </div>
@@ -64,8 +64,7 @@ export function AiTutorPage() {
                     Ask about any SDG, climate action, water, pollution, or biodiversity topic.
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-sage">
-                    Eco Mentor uses the local knowledge base for now and recommends EcoQuest
-                    lessons, quizzes, missions, and games.
+                    Eco Mentor is powered by Gemini to provide rich insights and dynamically recommend EcoQuest lessons, quizzes, missions, and games.
                   </p>
                 </div>
                 <SuggestedPromptList

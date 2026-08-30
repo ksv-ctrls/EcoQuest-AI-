@@ -1,0 +1,26 @@
+user_id,rank,resource_id,resource_type,title,predicted_score
+user_1,1,water-conservation-quiz,quiz,Water Conservation Strategies Quiz,0.8313
+user_1,2,river-watch,mission,River Health Watch,0.8142
+user_1,3,sdg-4-learning-lab,game,Learning Lab,0.7996
+user_1,4,water-week,mission,Water Conservation Week,0.7977
+user_1,5,sdg-6-water-sort,game,Water Sort,0.7618
+user_2,1,climate-basics-quiz,quiz,Climate Change Basics Quiz,0.8949
+user_2,2,water-conservation-quiz,quiz,Water Conservation Strategies Quiz,0.8807
+user_2,3,habitat-guardian,mission,Habitat Guardian Mission,0.8539
+user_2,4,water-conservation,lesson,Water Conservation Strategies,0.8486
+user_2,5,sdg-15-forest-guard,game,Forest Guard,0.8157
+user_3,1,sdg-3-health-quest,game,Health Quest,0.9683
+user_3,2,sdg-1-poverty-puzzle,game,Poverty Pathway,0.9249
+user_3,3,wildlife-india-quiz,quiz,Wildlife Threats in India Quiz,0.9178
+user_3,4,carbon-challenge,mission,Low-Carbon Commute Challenge,0.8619
+user_3,5,river-watch,mission,River Health Watch,0.8358
+user_4,1,urban-green,mission,Green Your Block,0.8226
+user_4,2,sdg-5-equality-match,game,Equality Match,0.6608
+user_4,3,habitat-guardian,mission,Habitat Guardian Mission,0.5569
+user_4,4,sdg-15-forest-guard,game,Forest Guard,0.5354
+user_4,5,climate-basics-quiz,quiz,Climate Change Basics Quiz,0.4528
+user_5,1,wildlife-doc,mission,Local Wildlife Documentation,0.8547
+user_5,2,wildlife-india-quiz,quiz,Wildlife Threats in India Quiz,0.8178
+user_5,3,habitat-guardian,mission,Habitat Guardian Mission,0.7986
+user_5,4,sdg-6-water-sort,game,Water Sort,0.798
+user_5,5,river-watch,mission,River Health Watch,0.7944

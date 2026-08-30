@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
+import { Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -23,6 +24,8 @@ export function GamePlayPage() {
   const navigate = useNavigate()
   const { gameProgress, unlockGame, recordGameAttempt, completeGame, updateGameProgress } = useGameProgress()
   const { trackGameComplete } = useGamification()
+  const location = useLocation()
+  const isRecommended = location.search.includes('recommended=true')
   const game = useMemo(() => getGameById(gameId ?? ''), [gameId])
   const progress = game ? gameProgress[game.id] : undefined
   const [result, setResult] = useState<{ score: number; summary: string } | null>(null)
@@ -58,7 +61,7 @@ export function GamePlayPage() {
   const handleComplete = (score: number, summary: string) => {
     recordGameAttempt(game.id)
     completeGame(game, score)
-    trackGameComplete(game.id, game.title, game.sdgIds, game.xpReward, game.ecoCoinReward)
+    trackGameComplete(game.id, game.title, game.sdgIds, game.xpReward, game.ecoCoinReward, isRecommended)
     updateGameProgress(game.id, { progressValue: 100 })
     setResult({ score, summary })
   }
@@ -113,6 +116,12 @@ export function GamePlayPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
+      {isRecommended && !result && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm">
+          <Sparkles className="h-5 w-5 text-emerald-600 animate-pulse shrink-0" />
+          <span>AI Recommended Game: Complete to earn +20 XP bonus!</span>
+        </div>
+      )}
       <PageHeader
         title={game.title}
         description={game.description}

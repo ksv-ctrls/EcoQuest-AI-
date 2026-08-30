@@ -487,15 +487,16 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   )
 
   const trackLessonComplete = useCallback(
-    (lessonId: string, sdgId: string) => {
+    (lessonId: string, sdgId: string, isRecommended?: boolean) => {
       setState((prev) => {
         if (prev.lessonCompletedIds.includes(lessonId)) return prev
         const nextLessonCompletedSdgs = [...new Set([...prev.lessonCompletedSdgs, sdgId])]
+        const boostXp = isRecommended ? 15 : 0
         const nextState = {
           ...prev,
           lessonCompletedIds: [...prev.lessonCompletedIds, lessonId],
           lessonCompletedSdgs: nextLessonCompletedSdgs,
-          totalXp: prev.totalXp + 25,
+          totalXp: prev.totalXp + 25 + boostXp,
           activityDates: Array.from(
             new Set([...prev.activityDates, getTodayKey()]),
           ),
@@ -503,7 +504,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
             buildTimelineItem(
               'lesson_complete',
               'Lesson completed',
-              `Completed lesson ${lessonId}.`,
+              `Completed lesson ${lessonId}${boostXp ? ' (AI Personalization Boost: +15 XP)' : ''}.`,
             ),
             ...prev.activityTimeline,
           ].slice(0, 20),
@@ -517,7 +518,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   )
 
   const trackQuizComplete = useCallback(
-    (result: QuizSessionResult) => {
+    (result: QuizSessionResult, isRecommended?: boolean) => {
       setState((prev) => {
         if (prev.quizCompletedIds.includes(result.quizId)) return prev
         const nextQuizCompletedIds = [...prev.quizCompletedIds, result.quizId]
@@ -527,12 +528,13 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
           : prev.perfectScoreQuizIds
         const baseXp = 50
         const bonusXp = result.accuracy > 80 ? 20 : 0
+        const boostXp = isRecommended ? 20 : 0
         const nextState = {
           ...prev,
           quizCompletedIds: nextQuizCompletedIds,
           quizCompletionDates: nextQuizCompletionDates,
           perfectScoreQuizIds: nextPerfectQuizIds,
-          totalXp: prev.totalXp + baseXp + bonusXp,
+          totalXp: prev.totalXp + baseXp + bonusXp + boostXp,
           activityDates: Array.from(
             new Set([...prev.activityDates, getTodayKey()]),
           ),
@@ -540,7 +542,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
             buildTimelineItem(
               'quiz_complete',
               'Quiz completed',
-              `Completed quiz ${result.quizTitle} with ${result.accuracy.toFixed(0)}% accuracy.`,
+              `Completed quiz ${result.quizTitle} with ${result.accuracy.toFixed(0)}% accuracy${boostXp ? ' (AI Personalization Boost: +20 XP)' : ''}.`,
             ),
             ...(bonusXp > 0
               ? [
@@ -617,15 +619,16 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   )
 
   const trackMissionComplete = useCallback(
-    (missionId: string, sdgId: string) => {
+    (missionId: string, sdgId: string, isRecommended?: boolean) => {
       setState((prev) => {
         if (prev.missionCompletedIds.includes(missionId)) return prev
         const nextMissionCompletedSdgs = [...new Set([...prev.missionCompletedSdgs, sdgId])]
+        const boostXp = isRecommended ? 30 : 0
         const nextState = {
           ...prev,
           missionCompletedIds: [...prev.missionCompletedIds, missionId],
           missionCompletedSdgs: nextMissionCompletedSdgs,
-          totalXp: prev.totalXp + 100,
+          totalXp: prev.totalXp + 100 + boostXp,
           activityDates: Array.from(
             new Set([...prev.activityDates, getTodayKey()]),
           ),
@@ -633,7 +636,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
             buildTimelineItem(
               'mission_complete',
               'Mission completed',
-              `Completed mission ${missionId}.`,
+              `Completed mission ${missionId}${boostXp ? ' (AI Personalization Boost: +30 XP)' : ''}.`,
             ),
             ...prev.activityTimeline,
           ].slice(0, 20),
@@ -680,7 +683,8 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
   )
 
   const trackGameComplete = useCallback(
-    (gameId: string, gameTitle: string, sdgIds: string[], xpReward: number, ecoCoinReward: number) => {
+    (gameId: string, gameTitle: string, sdgIds: string[], xpReward: number, ecoCoinReward: number, isRecommended?: boolean) => {
+      const boostXp = isRecommended ? 20 : 0
       setState((prev) => {
         if (prev.gameCompletedIds.includes(gameId)) return prev
         const nextGameCompletedSdgs = Array.from(new Set([...prev.gameCompletedSdgs, ...sdgIds]))
@@ -688,7 +692,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
           ...prev,
           gameCompletedIds: [...prev.gameCompletedIds, gameId],
           gameCompletedSdgs: nextGameCompletedSdgs,
-          totalXp: prev.totalXp + xpReward,
+          totalXp: prev.totalXp + xpReward + boostXp,
           ecoCoinsBalance: prev.ecoCoinsBalance + ecoCoinReward,
           lifetimeEcoCoinsEarned: prev.lifetimeEcoCoinsEarned + ecoCoinReward,
           activityDates: Array.from(new Set([...prev.activityDates, getTodayKey()])),
@@ -696,7 +700,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
             buildTimelineItem(
               'game_complete',
               `Game completed: ${gameTitle}`,
-              `Completed ${gameTitle} and earned ${xpReward} XP + ${ecoCoinReward} EcoCoins.`,
+              `Completed ${gameTitle} and earned ${xpReward + boostXp} XP (${boostXp ? 'includes +20 XP AI boost' : ''}) + ${ecoCoinReward} EcoCoins.`,
             ),
             ...prev.activityTimeline,
           ].slice(0, 20),
@@ -708,7 +712,7 @@ export function GamificationProvider({ children }: { children: ReactNode }) {
       // ── Write-through to backend ──────────────────────────────────
       saveGameProgress({
         gameId,
-        score: xpReward,
+        score: xpReward + boostXp,
         completed: true,
         completionTime: 0,
       }).catch((err) => {

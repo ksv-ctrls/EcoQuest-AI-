@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { generateAiTutorResponse } from '@/ai/data/ai-response-engine'
+import { tutorChat } from '@/api/aiApi'
 import { DEFAULT_AI_TUTOR_PROMPTS } from '@/ai/data/suggested-prompts'
 import { getSdgKnowledgeById } from '@/ai/data/sdg-knowledge-base'
 import type { AiTutorContextValue, AiTutorMessage, AiTutorStats } from '@/ai/types/tutor'
@@ -74,7 +74,7 @@ function buildStats(messages: AiTutorMessage[], learningInterests: string[]): Ai
 const AiTutorContext = createContext<AiTutorContextValue | null>(null)
 
 export function AiTutorProvider({ children }: { children: ReactNode }) {
-  const { profile, ecoProfile, recommendedSdgIds } = useUserProfile()
+  const { recommendedSdgIds } = useUserProfile()
   const [messages, setMessages] = useState<AiTutorMessage[]>(() => loadStoredState().messages)
   const [suggestedPrompts, setSuggestedPrompts] = useState<string[]>(
     () => loadStoredState().suggestedPrompts,
@@ -98,43 +98,60 @@ export function AiTutorProvider({ children }: { children: ReactNode }) {
         createdAt: now,
       }
 
-      const engineResponse = generateAiTutorResponse({
-        query: trimmed,
-        profile,
-        ecoProfile,
-        preferredSdgIds: recommendedSdgIds,
-      })
-
-      const assistantMessage: AiTutorMessage = {
-        id: createId('assistant'),
-        role: 'assistant',
-        content: engineResponse.content,
-        createdAt: new Date().toISOString(),
-        detectedSdgIds: engineResponse.detectedSdgIds,
-        relatedLessons: engineResponse.relatedLessons,
-        relatedQuizzes: engineResponse.relatedQuizzes,
-        relatedMissions: engineResponse.relatedMissions,
-        relatedGames: engineResponse.relatedGames,
-      }
-
       setIsTyping(true)
+      
+      // Update local state with the user's message first
+      let currentMessages: AiTutorMessage[] = []
       setMessages((current) => {
-        const next = [...current, userMessage]
-        persist(next, suggestedPrompts)
-        return next
+        currentMessages = [...current, userMessage]
+        persist(currentMessages, suggestedPrompts)
+        return currentMessages
       })
 
-      window.setTimeout(() => {
-        setMessages((current) => {
-          const next = [...current, assistantMessage]
-          persist(next, engineResponse.suggestedPrompts)
-          return next
+      // Send the query to the server
+      const apiHistory = currentMessages.slice(0, -1).map((m) => ({
+        role: m.role,
+        content: m.content,
+      }))
+
+      tutorChat({ message: trimmed, history: apiHistory })
+        .then((engineResponse) => {
+          const assistantMessage: AiTutorMessage = {
+            id: createId('assistant'),
+            role: 'assistant',
+            content: engineResponse.content,
+            createdAt: new Date().toISOString(),
+            detectedSdgIds: engineResponse.detectedSdgIds,
+            relatedLessons: engineResponse.relatedLessons,
+            relatedQuizzes: engineResponse.relatedQuizzes,
+            relatedMissions: engineResponse.relatedMissions,
+            relatedGames: engineResponse.relatedGames,
+          }
+          setMessages((current) => {
+            const next = [...current, assistantMessage]
+            persist(next, engineResponse.suggestedPrompts)
+            return next
+          })
+          setSuggestedPrompts(engineResponse.suggestedPrompts || [])
         })
-        setSuggestedPrompts(engineResponse.suggestedPrompts)
-        setIsTyping(false)
-      }, 650)
+        .catch((err) => {
+          const errorMessage: AiTutorMessage = {
+            id: createId('error'),
+            role: 'assistant',
+            content: `Sorry, I encountered an error: ${err.message || 'Unable to connect to the AI Tutor.'}`,
+            createdAt: new Date().toISOString(),
+          }
+          setMessages((current) => {
+            const next = [...current, errorMessage]
+            persist(next, suggestedPrompts)
+            return next
+          })
+        })
+        .finally(() => {
+          setIsTyping(false)
+        })
     },
-    [ecoProfile, persist, profile, recommendedSdgIds, suggestedPrompts],
+    [persist, suggestedPrompts],
   )
 
   const clearHistory = useCallback(() => {

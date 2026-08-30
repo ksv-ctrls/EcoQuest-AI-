@@ -143,11 +143,11 @@ export interface GamificationContextValue {
   rewardPurchases: RewardPurchase[]
   availableRewards: RewardDefinition[]
   trackLessonStart: (lessonId: string, sdgId: string) => void
-  trackLessonComplete: (lessonId: string, sdgId: string) => void
-  trackQuizComplete: (result: QuizSessionResult) => void
+  trackLessonComplete: (lessonId: string, sdgId: string, isRecommended?: boolean) => void
+  trackQuizComplete: (result: QuizSessionResult, isRecommended?: boolean) => void
   trackMissionStart: (missionId: string, sdgId: string) => void
   trackMissionSubmit: (missionId: string, sdgId: string) => void
-  trackMissionComplete: (missionId: string, sdgId: string) => void
-  trackGameComplete: (gameId: string, gameTitle: string, sdgIds: string[], xpReward: number, ecoCoinReward: number) => void
+  trackMissionComplete: (missionId: string, sdgId: string, isRecommended?: boolean) => void
+  trackGameComplete: (gameId: string, gameTitle: string, sdgIds: string[], xpReward: number, ecoCoinReward: number, isRecommended?: boolean) => void
   purchaseReward: (rewardId: string) => void
 }

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, Circle, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -20,6 +20,8 @@ interface LessonReaderProps {
 
 export function LessonReader({ lesson, sdgTitle, sdgColor }: LessonReaderProps) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const isRecommended = location.search.includes('recommended=true')
   const { getStatus, markStarted, markInProgress, markCompleted } =
     useLessonProgress()
   const { trackLessonStart, trackLessonComplete } = useGamification()
@@ -56,12 +58,18 @@ export function LessonReader({ lesson, sdgTitle, sdgColor }: LessonReaderProps) 
 
   const handleComplete = () => {
     markCompleted(lesson.id)
-    trackLessonComplete(lesson.id, lesson.sdgId)
+    trackLessonComplete(lesson.id, lesson.sdgId, isRecommended)
     navigate(`/lessons/${lesson.sdgId}`)
   }
 
   return (
     <article className="mx-auto max-w-3xl">
+      {isRecommended && (
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 px-4 py-2.5 text-sm font-semibold text-emerald-900 shadow-sm">
+          <Sparkles className="h-5 w-5 text-emerald-600 animate-pulse shrink-0" />
+          <span>AI Recommended Lesson: Complete to earn +15 XP bonus!</span>
+        </div>
+      )}
       <Button
         variant="outline"
         size="sm"
