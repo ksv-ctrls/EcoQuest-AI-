@@ -1,0 +1,26 @@
+user_id,rank,resource_id,resource_type,title,content_score,collaborative_score,hybrid_score
+user_1,1,sdg-4-learning-lab,game,Learning Lab,0.4429,0.7993,0.9165
+user_1,2,sdg-16-peace-builder,game,Peace Builder,0.4589,0.7666,0.9052
+user_1,3,sdg-3-health-quest,game,Health Quest,0.444,0.6993,0.8093
+user_1,4,sdg-10-justice-climb,game,Justice Climb,0.4751,0.651,0.8039
+user_1,5,water-conservation-quiz,quiz,Water Conservation Strategies Quiz,0.3084,0.831,0.7467
+user_2,1,climate-basics-quiz,quiz,Climate Change Basics Quiz,0.3839,0.8947,0.9575
+user_2,2,habitat-guardian,mission,Habitat Guardian Mission,0.3843,0.8558,0.9356
+user_2,3,sdg-4-learning-lab,game,Learning Lab,0.3933,0.8144,0.9314
+user_2,4,water-week,mission,Water Conservation Week,0.403,0.7412,0.9101
+user_2,5,sdg-2-food-chain,game,Food Chain Balance,0.3835,0.7964,0.8991
+user_3,1,sdg-3-health-quest,game,Health Quest,0.5516,0.969,1.0
+user_3,2,sdg-1-poverty-puzzle,game,Poverty Pathway,0.5128,0.9247,0.8894
+user_3,3,sdg-5-equality-match,game,Equality Match,0.5297,0.8078,0.7949
+user_3,4,sdg-10-justice-climb,game,Justice Climb,0.5321,0.7859,0.7759
+user_3,5,wildlife-india-quiz,quiz,Wildlife Threats in India Quiz,0.3116,0.9179,0.5491
+user_4,1,urban-green,mission,Green Your Block,0.524,0.83,1.0
+user_4,2,habitat-guardian,mission,Habitat Guardian Mission,0.3454,0.5513,0.6815
+user_4,3,sdg-5-equality-match,game,Equality Match,0.2572,0.6541,0.6411
+user_4,4,wildlife-doc,mission,Local Wildlife Documentation,0.3793,0.3597,0.623
+user_4,5,sdg-11-city-planner,game,City Planner,0.274,0.3682,0.5193
+user_5,1,wildlife-india-quiz,quiz,Wildlife Threats in India Quiz,0.3568,0.8174,0.834
+user_5,2,sdg-4-learning-lab,game,Learning Lab,0.3799,0.7871,0.8332
+user_5,3,sdg-14-ocean-keeper,game,Ocean Keeper,0.4031,0.7131,0.7595
+user_5,4,sdg-5-equality-match,game,Equality Match,0.3935,0.714,0.7402
+user_5,5,sdg-3-health-quest,game,Health Quest,0.3937,0.7052,0.7259

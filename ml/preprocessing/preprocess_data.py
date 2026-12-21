@@ -124,7 +124,8 @@ def run_preprocessing(users_path, interactions_path, catalog_path, output_dir):
     ].groupby('user_id').size().rename('total_games_played')
     
     # 5. Active days (unique timestamps days)
-    df_interactions_raw['date'] = pd.to_datetime(df_interactions_raw['timestamp']).dt.date
+    dt_index = pd.DatetimeIndex(pd.to_datetime(df_interactions_raw['timestamp']))
+    df_interactions_raw['date'] = dt_index.date
     df_active_days = df_interactions_raw.groupby('user_id')['date'].nunique().rename('active_days')
     
     # Merge aggregations with user profiles
@@ -260,7 +261,8 @@ def run_preprocessing(users_path, interactions_path, catalog_path, output_dir):
     print("\nSplitting interactions temporally (80% Train, 20% Eval)...")
     
     # Sort chronologically
-    df_temporal = df_processed_interactions.sort_values(by='timestamp').copy()
+    _interactions_df: pd.DataFrame = pd.DataFrame(df_processed_interactions)
+    df_temporal = _interactions_df.sort_values(by='timestamp').copy()
     
     split_idx = int(len(df_temporal) * 0.8)
     df_train = df_temporal.iloc[:split_idx]

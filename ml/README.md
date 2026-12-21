@@ -12,16 +12,16 @@ The ML pipeline will eventually power three systems:
 | Collaborative Filtering | User–item interaction patterns | Returning users with history |
 | ML Learning Analytics | Predictive/descriptive analytics | Admins / Teachers |
 
-## Current Phase
+## Completed Phases
 
-**Phase 1 — Foundation & Data Contract**
-- ✅ ML directory structure created
-- ✅ Data contract documented (`DATA_CONTRACT.md`)
-- ✅ Content metadata specification created (`CONTENT_METADATA.md`)
-- ✅ Feature gap analysis documented (`FEATURE_GAP_ANALYSIS.md`)
-- ⏳ Synthetic dataset generation (next phase)
-- ⏳ Model training scripts
-- ⏳ Model evaluation
+| Phase | Description | Status |
+|---|---|---|
+| Phase 1 | Foundation & Data Contract | ✅ Done |
+| Phase 2 | Synthetic Dataset Generation | ✅ Done |
+| Phase 3 | Data Preprocessing & Feature Engineering | ✅ Done |
+| Phase 4 | Content-Based Filtering (Cosine Similarity) | ✅ Done |
+| Phase 5 | Collaborative Filtering (Implicit ALS) | ✅ Done |
+| Phase 6 | Hybrid Recommendation (Score Fusion + Tuning) | ✅ Done |
 
 ## Directory Layout
 

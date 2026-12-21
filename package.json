@@ -1,4 +1,15 @@
 {
+  "name": "ecoquest-root",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:server": "npm --prefix server run dev"
+  },
   "devDependencies": {
     "typescript": "^6.0.3"
   },
@@ -7,3 +18,4 @@
     "numpy": "^0.0.1"
   }
 }
+

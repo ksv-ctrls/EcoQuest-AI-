@@ -3,6 +3,7 @@
 This directory contains the implementations and evaluation pipelines of the offline recommendation models developed for EcoQuest:
 1. **Content-Based Filtering** (using user onboarding + training history vs. item metadata)
 2. **Collaborative Filtering** (using latent-factor matrix factorization on implicit interaction strengths)
+3. **Hybrid Recommendation** (weighted score fusion with dynamic normalization & cold-start fallback)
 
 > **CRITICAL NOTICE**: All datasets are **synthetic**. 
 > The `persona` field present in user profiles was used purely for generating realistic behavior and is **not** used as a model feature in either model.
@@ -15,6 +16,7 @@ This directory contains the implementations and evaluation pipelines of the offl
 ml/recommendation/
 ├── content_based.py    # Content-based similarity recommendation pipeline
 ├── collaborative.py    # Latent factor Collaborative Filtering pipeline
+├── hybrid.py           # Hybrid score fusion recommender pipeline
 ├── README.md           # This file
 └── evaluation/         # Reserved for evaluation logs/metrics outputs
 ```
@@ -65,8 +67,26 @@ where $p_{ui}$ is binary preference ($1$ if $R_{ui} > 0$ else $0$), and $c_{ui} 
 
 ---
 
+## Model 3: Hybrid Recommendation Model
+
+### 1. Score Fusion Strategy
+The Hybrid model unifies the content similarity signals from Model 1 and latent collaborative interaction signals from Model 2:
+- **Min-Max Score Normalization:** Because Content-Based scores (cosine similarity $\in [0, 1]$) and Collaborative scores (unbounded dot-product latent predictions) have different distributions and scales, raw candidate scores are normalized per recommendation query:
+  $$\hat{s}_{cb} = \frac{s_{cb} - \min(S_{cb})}{\max(S_{cb}) - \min(S_{cb})}, \quad \hat{s}_{cf} = \frac{s_{cf} - \min(S_{cf})}{\max(S_{cf}) - \min(S_{cf})}$$
+- **Linear Combination:**
+  $$\text{Score}_{hybrid} = \alpha \cdot \hat{s}_{cb} + (1 - \alpha) \cdot \hat{s}_{cf}$$
+- **Weight Tuning:** Chronological validation split (80% train / 20% validation) tuned across $\alpha \in \{0.25, 0.50, 0.75\}$. The optimal configuration selected is $\alpha = 0.50$.
+
+### 2. Cold-Start Fallback Hierarchy
+1. **Returning User with Interaction History:** Full hybrid weighted fusion.
+2. **New User with Onboarding Profile (No Interaction History):** Content-Based Recommender (matches onboarding SDGs and learning styles).
+3. **Completely Unknown User:** Popularity Baseline (top uncompleted items across all training users).
+
+---
+
 ## Offline Evaluation Methodology
 
 - **Split Strategy:** Temporal chronological split (`train_interactions.csv` for training, `test_interactions.csv` for evaluation).
 - **Positive Relevance:** A test interaction is considered positive/relevant if its `interaction_strength` $\ge 2.0$.
 - **Baseline:** Popularity Baseline which recommends the most popular uncompleted items from the training dataset.
+

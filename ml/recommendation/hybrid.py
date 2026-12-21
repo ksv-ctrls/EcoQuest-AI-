@@ -7,8 +7,8 @@ import pandas as pd
 
 # Add the recommendation folder to path for imports
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
-from content_based import ContentBasedRecommender
-from collaborative import CollaborativeRecommender, PopularityBaseline
+from content_based import ContentBasedRecommender, PopularityBaseline
+from collaborative import CollaborativeRecommender
 
 class HybridRecommender:
     def __init__(self, catalog_path, users_processed_path, item_features_path, train_interactions_path, alpha=0.5):
@@ -169,8 +169,8 @@ def evaluate_hybrid(recommender, test_interactions_path):
     for u_id in eval_users:
         relevant_items = user_test_relevant[u_id]
         
-        rec_5 = recommender.recommend_hybrid(u_id, top_k=5)
         rec_10 = recommender.recommend_hybrid(u_id, top_k=10)
+        rec_5 = rec_10[:5]
         
         unique_rec_items.update(r['resource_id'] for r in rec_10)
         
@@ -208,9 +208,10 @@ def run_tuning_pipeline(catalog_path, users_path, item_features_path, train_path
     df_train_sorted = df_train_full.sort_values(by='timestamp').copy()
     split_idx = int(len(df_train_sorted) * 0.8)
     
-    # Save temporary validation splits
-    train_train_path = 'ml/datasets/processed/train_train_temp.csv'
-    train_val_path = 'ml/datasets/processed/train_val_temp.csv'
+    # Save temporary validation splits (PID-unique to allow safe concurrent runs)
+    _pid = os.getpid()
+    train_train_path = f'ml/datasets/processed/train_train_temp_{_pid}.csv'
+    train_val_path = f'ml/datasets/processed/train_val_temp_{_pid}.csv'
     
     df_train_sorted.iloc[:split_idx].to_csv(train_train_path, index=False)
     df_train_sorted.iloc[split_idx:].to_csv(train_val_path, index=False)
@@ -244,12 +245,15 @@ def run_tuning_pipeline(catalog_path, users_path, item_features_path, train_path
     print(f" -> Selected Best Alpha configuration: {best_alpha:.2f} (Recall@10: {best_val_recall:.4f})")
     
     # Clean up temporary split files
-    if os.path.exists(train_train_path):
-        os.remove(train_train_path)
-    if os.path.exists(train_val_path):
-        os.remove(train_val_path)
+    for _tmp_path in (train_train_path, train_val_path):
+        try:
+            if os.path.exists(_tmp_path):
+                os.remove(_tmp_path)
+        except OSError:
+            pass  # Non-critical cleanup
         
     return best_alpha
+
 
 def run_hybrid_pipeline():
     catalog_json = 'ml/datasets/content_catalog.json'
@@ -331,7 +335,7 @@ def run_hybrid_pipeline():
     print("\n" + "=" * 55)
     print("FINAL ECOQUEST MODEL COMPARISON REPORT:")
     print("=" * 55)
-    print(f"| Metric       | Content-Based | Collaborative | Popularity | Hybrid (α={best_alpha:.2f}) |")
+    print(f"| Metric       | Content-Based | Collaborative | Popularity | Hybrid (alpha={best_alpha:.2f}) |")
     print(f"| ------------ | ------------: | ------------: | ---------: | ------------------: |")
     print(f"| Precision@5  |        0.1370 |        0.1625 |     0.1673 |              {metrics['p5']:.4f} |")
     print(f"| Recall@5     |        0.0480 |        0.0533 |     0.0475 |              {metrics['r5']:.4f} |")

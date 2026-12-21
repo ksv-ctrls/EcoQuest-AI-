@@ -43,7 +43,7 @@ def validate(users_path, interactions_path, catalog_path):
     
     with open(users_path, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
-        headers = reader.fieldnames
+        headers = reader.fieldnames or []
         for h in headers:
             user_missing_counts[h] = 0
             
@@ -86,7 +86,7 @@ def validate(users_path, interactions_path, catalog_path):
     
     with open(interactions_path, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
-        headers = reader.fieldnames
+        headers = reader.fieldnames or []
         for h in headers:
             interactions_missing_counts[h] = 0
             

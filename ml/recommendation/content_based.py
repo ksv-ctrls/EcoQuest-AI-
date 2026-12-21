@@ -256,6 +256,8 @@ class PopularityBaseline:
                 continue
                 
             cat_item = self.catalog_items.get(r_id)
+            if not cat_item:
+                continue
             if resource_type and cat_item['resource_type'] != resource_type:
                 continue
                 

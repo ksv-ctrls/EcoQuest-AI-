@@ -108,6 +108,7 @@ class ImplicitALS:
         print(f"Implicit ALS fitted successfully (Factors: {self.num_factors}, Lambda: {self.regularization}, Users: {num_users}, Items: {num_items})")
 
     def predict(self, user_idx, item_idx):
+        assert self.user_vectors is not None and self.item_vectors is not None, "Model must be fitted before calling predict()"
         return float(np.dot(self.user_vectors[user_idx], self.item_vectors[item_idx]))
 
 class CollaborativeRecommender:

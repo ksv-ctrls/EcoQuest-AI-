@@ -1,0 +1,5 @@
+model,precision_at_5,recall_at_5,precision_at_10,recall_at_10,coverage,evaluated_users
+Content-Based,0.137,0.048,0.1365,0.0868,0.5,997
+Collaborative,0.1625,0.0533,0.1441,0.0917,0.5,997
+Popularity,0.1673,0.0475,0.147,0.0889,0.5,997
+Hybrid (alpha=0.50),0.15807422266800403,0.05349319653091762,0.14282848545636914,0.09146173364054054,0.5,997
